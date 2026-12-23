@@ -204,6 +204,16 @@ def global_ds():
     return _cached_global_ds
 
 
+def set_global_ds(xml_file):
+    """
+    Make global_ds() return a datastream built from 'xml_file', for tests that
+    scan with privately-built content, so that anything relying on global_ds()
+    (such as waivers) sees the same datastream as the scan.
+    """
+    global _cached_global_ds
+    _cached_global_ds = Datastream(xml_file)
+
+
 def rule_from_verbose(line):
     """
     Get (rulename, status) from an oscap info verbose output line.

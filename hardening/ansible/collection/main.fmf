@@ -8,6 +8,9 @@ test: $CONTEST_PYTHON -m lib.runtest ./test.py
 environment+:
     PYTHONPATH: ../../..
 duration: 3h
+require+:
+  # the downstream spec builds the collection content with the Ninja generator
+  - ninja-build
 adjust+:
   # virt library dependencies are inherited from /hardening/ansible
   - when: arch != x86_64
